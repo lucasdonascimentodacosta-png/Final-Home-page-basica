@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel Estilo Vertical</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- LOGIN FAKE (FICA POR CIMA DE TUDO) -->
+    <div id="login" class="login">
+        <h2>Acesso ao Sistema</h2>
+        <input id="user" type="text" placeholder="Usuário">
+        <input id="pass" type="password" placeholder="Senha">
+        <button onclick="login()">Entrar</button>
+    </div>
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+        <h2 class="logo">MeuPainel</h2>
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">Relatórios</a>
+            <a href="#">Usuários</a>
+            <a href="#">Configurações</a>
+            <a href="#">Ajuda</a>
+        </nav>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="main-content">
+
+        <!-- CABEÇALHO -->
+        <header class="header">
+            <button onclick="toggleTema()" class="tema-btn">🌙</button>
+
+            <div class="tempo">
+                <div id="relogio"></div>
+                <div id="data"></div>
+                <div id="clima"></div>
+            </div>
+        </header>
+
+        <!-- ÁREA DE CONTEÚDO -->
+        <main class="content">
+
+            <div class="filtros">
+                <button onclick="atualizarDashboard('dia')">Dia</button>
+                <button onclick="atualizarDashboard('semana')">Semana</button>
+                <button onclick="atualizarDashboard('mes')">Mês</button>
+            </div>
+
+            <h1>Dashboard</h1>
+
+            <div class="cards">
+                <div class="card">Card 1</div>
+                <div class="card">Card 2</div>
+                <div class="card">Card 3</div>
+                <div class="card">Card 4</div>
+            </div>
+
+            <section class="charts">
+                <div class="chart-card">
+                    <h2>Acessos</h2>
+                    <canvas id="graficoLinha"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h2>Status</h2>
+                    <canvas id="graficoBarra"></canvas>
+                </div>
+            </section>
+
+            <section class="table-section">
+                <h2>Itens recentes</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Status</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Item A</td><td>Ativo</td><td>10/01/2025</td></tr>
+                        <tr><td>Item B</td><td>Inativo</td><td>09/01/2025</td></tr>
+                        <tr><td>Item C</td><td>Ativo</td><td>08/01/2025</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
